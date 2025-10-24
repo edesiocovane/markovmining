@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simulador de Eficiência de Mineração</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body, h1, h2, h3, h4, h5, h6 { font-family: "Segoe UI", Arial, sans-serif; }
+        .w3-container { padding: 16px; }
+        canvas { max-width: 90vw; height: 300px; }
+
+        .metric-box { display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; }
+        .metric-box-icon { font-size: 48px; color: #1e90ff; }
+        .donut-legend { list-style: none; padding: 0; }
+        .donut-legend li { margin-bottom: 5px; }
+        .donut-legend li .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    </style>
+</head>
+
+<body class="w3-light-grey">
+
+
+
+<header class="w3-topbar">
+<div class="w3-bar w3-blue-grey w3-padding w3-card w3-large w3-top">
+    <div class="w3-container">
+        <h3 class="w3-left w3-hide-small w3-margin-right">Simulador de Eficiência</h3>
+        <a class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white" onclick="Simular()">
+            <i class="fa fa-tachometer w3-margin-right"></i> Dashboard
+        </a>
+        <a href="#" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">
+            <i class="fa fa-cogs w3-margin-right"></i> Análise de Gráfico
+        </a>
+        <a href="#" class="w3-bar-item w3-button w3-right w3-hide-large w3-hide-medium w3-hover-white">
+            <i class="fa fa-bars"></i>
+        </a>
+    </div>
+</div>
+
+
+    <div class="w3-row w3-center">
+        <div class="w3-col m12 l12">
+            <h5 class="w3-center w3-margin-top w3-margin-bottom">Simulador de Eficiência usando Cadeias de Markov (moagem e Flotação)</h5>
+        </div>
+    </div>
+</header>
+
+<div class="main">
+    <div style="height: 50px;"></div>
+
+    <div class="w3-card-4 w3-white w3-margin-bottom" id="controleBox">
+        <div class="w3-container">
+            <h3>⚙️ Controle da Simulação</h3>
+            <div class="w3-row-padding w3-padding-small">
+                <div class="w3-col l6 m6 s12">
+                    <label>Número de Dias a Simular:</label>
+                    <input class="w3-input w3-border" type="number" id="numDias" value="100">
+                </div>
+                <div class="w3-col l12 m12 s12">
+                    <label>Probabilidade Inicial da Moagem (%)</label>
+                    <div class="w3-row-padding">
+                        <div class="w3-col s4">
+                            <input class="w3-input w3-border" type="number" id="probFina" value="33" min="0" max="100"> 
+                            <label>Fina</label>
+                        </div>
+                        <div class="w3-col s4">
+                            <input class="w3-input w3-border" type="number" id="probMedia" value="33" min="0" max="100"> 
+                            <label>Média</label>
+                        </div>
+                        <div class="w3-col s4">
+                            <input class="w3-input w3-border" type="number" id="probGrossa" value="34" min="0" max="100"> 
+                            <label>Grossa</label>
+                        </div>
+                    </div>
+                    <small id="avisoProb" class="w3-text-red"></small>
+                </div>
+            </div>
+            <button class="w3-button w3-blue w3-margin-top w3-margin-bottom" onclick="executarSimulacao()">▶ Executar Simulação</button>
+        </div>
+    </div>
+
+    <div class="w3-card-4 w3-white w3-margin-bottom" id="resultadosBox" style="display:none;">
+	
+
+        <div class="w3-container">
+            <h3>📊 Resultados da Simulação</h3>
+            <p><strong>Número de Dias Simulados:</strong> <span id="diasSimulados"></span></p>
+
+            <div class="w3-row-padding w3-margin-bottom">
+                <div class="w3-col m12 l12">
+                    <div class="w3-card-4 w3-white w3-padding">
+                        <h5>📈 Análise de grafico</h5>
+                        <canvas id="chartEvolucao"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w3-row-padding w3-margin-bottom">
+
+
+
+            <h4 class="w3-margin-top">📜 Histórico Detalhado</h4>
+            <table class="w3-table w3-striped w3-bordered w3-small">
+                <thead>
+                    <tr class="w3-blue-grey">
+                        <th>Dia</th>
+                        <th>Estado da Moagem</th>
+                        <th>Estado da Flotação</th>
+                    </tr>
+                </thead>
+                <tbody id="historicoTabela"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer class="w3-container w3-blue-grey w3-padding-small w3-center">
+    <p>🔬 Simulação por Cadeias de Markov - Feito com HTML, W3.CSS, JavaScript e Chart.js.</p>
+</footer>
+
+<script src="simulador.js"></script>
+
+</body>
+</html>
